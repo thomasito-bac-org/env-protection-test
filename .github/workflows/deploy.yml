@@ -1,0 +1,19 @@
+name: deploy
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: leak check
+        env:
+          PROD_SECRET: ${{ secrets.PROD_SECRET }}
+        run: |
+          echo "ref: ${{ github.ref }}"
+          echo "SECRET LENGTH: ${#PROD_SECRET}"
+          if [ -n "$PROD_SECRET" ]; then echo "SECRET_ACCESSIBLE_ON_THIS_REF: true"; else echo "SECRET_ACCESSIBLE_ON_THIS_REF: false"; fi
